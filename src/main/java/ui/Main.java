@@ -6,7 +6,10 @@ import java.io.IOException;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import model.Empleado;
+
 import java.util.Scanner;
+import service.PersonalService;
+import service.TourService;
 
 public class Main {
 
@@ -14,6 +17,8 @@ public class Main {
         Path ruta = Path.of("src", "main", "resources", "tours.txt");
         Path rutaPersonal = Path.of("src", "main", "resources", "personal.txt");
         GestorDatos gestor = new GestorDatos();
+        PersonalService servicioPersonal = new PersonalService();
+        TourService servicioTour = new TourService();
 
         try {
             ArrayList<Tour> tours = gestor.leerTours(ruta);
@@ -24,10 +29,10 @@ public class Main {
             }
 
             System.out.println("\nTours gastronómicos: ");
-            for (Tour tour : tours) {
-                if (tour.getTipo().equalsIgnoreCase("Gastronómico")) {
-                    System.out.println(tour);
-                }
+            ArrayList<Tour> tourGastronomicos = servicioTour.filtrarPorTipo(tours, "Gastronómico");
+
+            for (Tour tour : tourGastronomicos) {
+                System.out.println(tour);
             }
 
             ArrayList<Empleado> empleados = gestor.leerEmpleados(rutaPersonal);
@@ -38,26 +43,25 @@ public class Main {
             }
 
             System.out.println("\nEmpleados con cargo de guía: ");
-            for (Empleado empleado : empleados) {
-                if (empleado.getCargo().equalsIgnoreCase("Guía turístico")) {
-                    System.out.println(empleado);
-                }
+            ArrayList<Empleado> guias = servicioPersonal.filtrarPorCargo(empleados, "Guía turístico");
+
+            for (Empleado guia : guias) {
+                System.out.println(guia);
             }
 
             Scanner entrada = new Scanner(System.in);
             System.out.println("\nIngrese el nombre que desea buscar: ");
             String nombreBuscado = entrada.nextLine().trim();
 
-            boolean encontrado = false;
-            for (Empleado empleado : empleados) {
-                if (empleado.getNombres().equalsIgnoreCase(nombreBuscado)) {
-                    System.out.println(empleado);
-                    encontrado = true;
-                }
-            }
+            ArrayList<Empleado> encontrados = servicioPersonal.buscarPorNombre(empleados, nombreBuscado);
 
-            if (!encontrado) {
+            if (encontrados.isEmpty()) {
                 System.out.println("No se encontró una persona con ese nombre.");
+            } else {
+                for (Empleado empleado : encontrados) {
+                    System.out.println(empleado);
+                }
+
             }
 
 

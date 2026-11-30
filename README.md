@@ -11,6 +11,7 @@ Aplicación de consola en Java para consultar información turística y gestiona
 - Filtra a los empleados con el cargo de guía turístico.
 - Busca empleados por nombre, sin distinguir entre mayúsculas y minúsculas.
 - Comprueba el formato básico del RUT y omite registros con un RUT inválido.
+- La lógica de filtros y búsqueda está organizada en el paquete service.
 
 ## Estructura
 
@@ -28,6 +29,9 @@ src/
     │   │   ├── Persona.java
     │   │   ├── Rut.java
     │   │   └── Tour.java
+    │   ├── service/
+    │   │   ├── PersonalService.java
+    │   │   └── TourService.java
     │   └── ui/
     │       └── Main.java
     └── resources/
