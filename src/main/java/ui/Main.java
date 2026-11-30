@@ -11,6 +11,9 @@ import java.util.Scanner;
 import service.PersonalService;
 import service.TourService;
 
+import data.GestorServicios;
+import model.ServicioTuristico;
+
 public class Main {
 
     public static void main(String[] args){
@@ -19,6 +22,7 @@ public class Main {
         GestorDatos gestor = new GestorDatos();
         PersonalService servicioPersonal = new PersonalService();
         TourService servicioTour = new TourService();
+        GestorServicios gestorServicios = new GestorServicios();
 
         try {
             ArrayList<Tour> tours = gestor.leerTours(ruta);
@@ -33,6 +37,12 @@ public class Main {
 
             for (Tour tour : tourGastronomicos) {
                 System.out.println(tour);
+            }
+
+            System.out.println("\nServicios turísticos de ejemplo: ");
+
+            for (ServicioTuristico servicio : gestorServicios.crearServiciosDePrueba()) {
+                System.out.println(servicio.toString());
             }
 
             ArrayList<Empleado> empleados = gestor.leerEmpleados(rutaPersonal);

@@ -12,6 +12,18 @@ Aplicación de consola en Java para consultar información turística y gestiona
 - Busca empleados por nombre, sin distinguir entre mayúsculas y minúsculas.
 - Comprueba el formato básico del RUT y omite registros con un RUT inválido.
 - La lógica de filtros y búsqueda está organizada en el paquete service.
+- Modela servicios turísticos con una superclase común y subclases especializadas.
+- Crea y muestra dos rutas gastronómicas, dos paseos lacustres y dos excursiones culturales.
+
+## Jerarquía de servicios de Semana 6
+
+`ServicioTuristico` es la superclase y contiene el nombre y la duración en horas. Sus subclases agregan información específica:
+
+- `RutaGastronomica`: número de paradas.
+- `PaseoLacustre`: tipo de embarcación.
+- `ExcursionCultural`: lugar histórico.
+
+`GestorServicios` crea los objetos de ejemplo y `Main` los muestra en consola.
 
 ## Estructura
 
@@ -20,14 +32,19 @@ src/
 └── main/
     ├── java/
     │   ├── data/
-    │   │   └── GestorDatos.java
+    │   │   ├── GestorDatos.java
+    │   │   └── GestorServicios.java
     │   ├── exception/
     │   │   └── RutInvalidoException.java
     │   ├── model/
     │   │   ├── Direccion.java
     │   │   ├── Empleado.java
+    │   │   ├── ExcursionCultural.java
+    │   │   ├── PaseoLacustre.java
     │   │   ├── Persona.java
     │   │   ├── Rut.java
+    │   │   ├── RutaGastronomica.java
+    │   │   ├── ServicioTuristico.java
     │   │   └── Tour.java
     │   ├── service/
     │   │   ├── PersonalService.java
