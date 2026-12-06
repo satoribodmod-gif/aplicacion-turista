@@ -9,9 +9,18 @@ public class ExcursionCultural extends ServicioTuristico {
         this.lugarHistorico = lugarHistorico;
     }
 
+    public String getLugarHistorico() {
+        return lugarHistorico;
+    }
+
+    @Override
+    public String mostrarInformacion() {
+        return super.mostrarInformacion()
+                + " | Lugar histórico: " + lugarHistorico;
+    }
+
     @Override
     public String toString() {
-        return super.toString()
-                + " | Lugar histórico: " + lugarHistorico;
+        return mostrarInformacion();
     }
 }

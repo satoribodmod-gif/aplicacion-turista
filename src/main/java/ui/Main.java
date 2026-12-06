@@ -14,6 +14,8 @@ import service.TourService;
 import data.GestorServicios;
 import model.ServicioTuristico;
 
+import java.util.List;
+
 public class Main {
 
     public static void main(String[] args){
@@ -41,8 +43,18 @@ public class Main {
 
             System.out.println("\nServicios turísticos de ejemplo: ");
 
-            for (ServicioTuristico servicio : gestorServicios.crearServiciosDePrueba()) {
-                System.out.println(servicio.toString());
+            List<ServicioTuristico> servicios = gestorServicios.crearServiciosDePrueba();
+
+            for (ServicioTuristico servicio : servicios) {
+                System.out.println(servicio.mostrarInformacion());
+            }
+
+            System.out.println("\nServicios con duración mayor a 2 horas: ");
+
+            for (ServicioTuristico servicio : servicios) {
+                if (servicio.getDuracionHoras() > 2) {
+                    System.out.println(servicio.mostrarInformacion());
+                }
             }
 
             ArrayList<Empleado> empleados = gestor.leerEmpleados(rutaPersonal);
