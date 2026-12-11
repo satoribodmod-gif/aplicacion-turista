@@ -30,6 +30,7 @@ public class GestionEntidadesGUI {
                 "Ingresar guía",
                 "Ingresar vehículo",
                 "Mostrar entidades ingresadas",
+                "Mostrar entidades de la agencia",
                 "Ver tours guardados",
                 "Ver personal guardado",
                 "Ver servicios turísticos",
@@ -57,14 +58,16 @@ public class GestionEntidadesGUI {
             } else if (opcion == 2) {
                 mostrarEntidades(gestorEntidades, entidades);
             } else if (opcion == 3) {
-                mostrarTours(gestorDatos);
+                mostrarEntidadesAgencia(gestorEntidades);
             } else if (opcion == 4) {
-                mostrarPersonal(gestorDatos);
+                mostrarTours(gestorDatos);
             } else if (opcion == 5) {
+                mostrarPersonal(gestorDatos);
+            } else if (opcion == 6) {
                 mostrarServicios(gestorServicios);
             }
 
-        } while (opcion != 6 && opcion != -1);
+        } while (opcion != 7 && opcion != -1);
     }
 
     private static void agregarGuia(ArrayList<Registrable> entidades) {
@@ -147,6 +150,16 @@ public class GestionEntidadesGUI {
 
         ArrayList<String> resumenes = gestor.resumirPorTipo(entidades);
         mostrarTexto("Entidades ingresadas", String.join("\n\n", resumenes));
+    }
+
+    private static void mostrarEntidadesAgencia(GestorEntidades gestor) {
+        ArrayList<Registrable> entidadesAgencia = gestor.crearEntidadesDePrueba();
+        ArrayList<String> resumenes = gestor.resumirPorTipo(entidadesAgencia);
+
+        mostrarTexto(
+                "Entidades de la agencia",
+                String.join("\n\n", resumenes)
+        );
     }
 
     private static void mostrarTours(GestorDatos gestorDatos) {
