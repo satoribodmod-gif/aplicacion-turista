@@ -16,6 +16,19 @@ Aplicación de consola en Java para consultar información turística y gestiona
 - Gestiona seis servicios turísticos en una List<ServicioTuristico>.
 - Muestra la información de cada servicio con polimorfismo mediante mostrarInformacion().
 - Filtra los servicios turísticos para mostrar los que duran más de dos horas.
+- Permite ingresar guías turísticos y vehículos mediante una interfaz gráfica con JOptionPane.
+- Muestra el resumen de las entidades ingresadas usando la interfaz Registrable.
+- Permite consultar los tours y el personal guardados en sus archivos de texto.
+- Permite revisar los servicios turísticos de ejemplo desde el menú gráfico.
+- Usa instanceof para identificar guías, vehículos y colaboradores externos.
+
+## Entidades registrables de Semana 8
+
+La interfaz `Registrable` define el método `mostrarResumen()`. La clase abstracta `EntidadAgencia` comparte el código y el nombre de las entidades.
+
+`GuiaTuristico`, `Vehiculo` y `ColaboradorExterno` extienden `EntidadAgencia`, implementan `Registrable` y generan resúmenes propios. `GestorEntidades` reúne estas entidades en una `ArrayList<Registrable>` y utiliza `instanceof` para distinguir sus tipos.
+
+`GestionEntidadesGUI` presenta un menú con opciones para ingresar guías y vehículos, mostrar las entidades ingresadas y consultar los tours, el personal y los servicios turísticos.
 
 ## Jerarquía de servicios de Semanas 6 y 7
 
@@ -35,24 +48,32 @@ src/
     ├── java/
     │   ├── data/
     │   │   ├── GestorDatos.java
+    │   │   ├── GestorEntidades.java
     │   │   └── GestorServicios.java
     │   ├── exception/
     │   │   └── RutInvalidoException.java
     │   ├── model/
+    │   │   ├── ColaboradorExterno.java
     │   │   ├── Direccion.java
     │   │   ├── Empleado.java
+    │   │   ├── EntidadAgencia.java
     │   │   ├── ExcursionCultural.java
+    │   │   ├── GuiaTuristico.java
     │   │   ├── PaseoLacustre.java
     │   │   ├── Persona.java
+    │   │   ├── Registrable.java
     │   │   ├── Rut.java
     │   │   ├── RutaGastronomica.java
     │   │   ├── ServicioTuristico.java
-    │   │   └── Tour.java
+    │   │   ├── Tour.java
+    │   │   └── Vehiculo.java
     │   ├── service/
     │   │   ├── PersonalService.java
     │   │   └── TourService.java
     │   └── ui/
-    │       └── Main.java
+    │       ├── GestionEntidadesGUI.java
+    │       ├── Main.java
+    │       └── MainSemana8.java
     └── resources/
         ├── personal.txt
         └── tours.txt
@@ -77,5 +98,7 @@ El archivo `personal.txt` no debe incluir una línea de encabezado.
 1. Abre en IntelliJ IDEA la carpeta raíz del proyecto.
 2. Confirma que el proyecto use JDK 26.
 3. Abre una terminal en la carpeta raíz y ejecuta `mvn clean compile`.
-4. Abre `src/main/java/ui/Main.java` y ejecuta la clase `Main`.
-5. Cuando el programa solicite un nombre, escríbelo en la consola para buscar al empleado.
+4. Abre `src/main/java/ui/MainSemana8.java` y ejecuta la clase `MainSemana8`.
+5. En el menú, elige una opción para ingresar entidades o consultar tours, personal y servicios turísticos.
+
+Para ejecutar la versión de consola desarrollada en semanas anteriores, abre y ejecuta `src/main/java/ui/Main.java`.

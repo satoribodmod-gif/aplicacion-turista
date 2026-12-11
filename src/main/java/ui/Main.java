@@ -16,15 +16,20 @@ import model.ServicioTuristico;
 
 import java.util.List;
 
+import data.GestorEntidades;
+import model.Registrable;
+
 public class Main {
 
     public static void main(String[] args){
+
         Path ruta = Path.of("src", "main", "resources", "tours.txt");
         Path rutaPersonal = Path.of("src", "main", "resources", "personal.txt");
         GestorDatos gestor = new GestorDatos();
         PersonalService servicioPersonal = new PersonalService();
         TourService servicioTour = new TourService();
         GestorServicios gestorServicios = new GestorServicios();
+        GestorEntidades gestorEntidades = new GestorEntidades();
 
         try {
             ArrayList<Tour> tours = gestor.leerTours(ruta);
@@ -41,6 +46,8 @@ public class Main {
                 System.out.println(tour);
             }
 
+
+
             System.out.println("\nServicios turísticos de ejemplo: ");
 
             List<ServicioTuristico> servicios = gestorServicios.crearServiciosDePrueba();
@@ -55,6 +62,15 @@ public class Main {
                 if (servicio.getDuracionHoras() > 2) {
                     System.out.println(servicio.mostrarInformacion());
                 }
+            }
+
+            ArrayList<Registrable> entidades = gestorEntidades.crearEntidadesDePrueba();
+            ArrayList<String> resumenes = gestorEntidades.resumirPorTipo(entidades);
+
+            System.out.println("\nEntidades de la agencia: ");
+
+            for (String resumen : resumenes) {
+                System.out.println(resumen);
             }
 
             ArrayList<Empleado> empleados = gestor.leerEmpleados(rutaPersonal);
