@@ -1,6 +1,6 @@
 package model;
 
-public class ServicioTuristico {
+public abstract class ServicioTuristico {
 
     private String nombre;
     private int duracionHoras;

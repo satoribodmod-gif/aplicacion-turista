@@ -19,8 +19,4 @@ public class ExcursionCultural extends ServicioTuristico {
                 + " | Lugar histórico: " + lugarHistorico;
     }
 
-    @Override
-    public String toString() {
-        return mostrarInformacion();
-    }
 }

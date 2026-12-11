@@ -19,8 +19,4 @@ public class PaseoLacustre extends ServicioTuristico {
                 + " | Tipo de embarcación: " + tipoEmbarcacion;
     }
 
-    @Override
-    public String toString() {
-        return mostrarInformacion();
-    }
 }
