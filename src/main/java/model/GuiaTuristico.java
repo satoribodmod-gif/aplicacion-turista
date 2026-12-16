@@ -1,12 +1,17 @@
 package model;
 
+/**
+ * Representa a un guía turístico de la agencia.
+ * Hereda los datos comunes de EntidadAgencia y agrega su especialidad.
+ */
+
 public class GuiaTuristico extends EntidadAgencia implements Registrable {
 
     private String especialidad;
 
     public GuiaTuristico(String codigo, String nombre, String especialidad) {
         super(codigo, nombre);
-        this.especialidad = especialidad;
+        setEspecialidad(especialidad);
     }
 
     public String getEspecialidad() {
@@ -14,7 +19,10 @@ public class GuiaTuristico extends EntidadAgencia implements Registrable {
     }
 
     public void setEspecialidad(String especialidad) {
-        this.especialidad = especialidad;
+        if (especialidad == null || especialidad.isBlank()) {
+            throw new IllegalArgumentException("La especialidad no puede estar vacía.");
+        }
+        this.especialidad = especialidad.trim();
     }
 
     @Override

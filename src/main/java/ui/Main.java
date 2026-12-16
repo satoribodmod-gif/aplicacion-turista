@@ -17,7 +17,7 @@ import model.ServicioTuristico;
 import java.util.List;
 
 import data.GestorEntidades;
-import model.Registrable;
+
 
 public class Main {
 
@@ -64,8 +64,8 @@ public class Main {
                 }
             }
 
-            ArrayList<Registrable> entidades = gestorEntidades.crearEntidadesDePrueba();
-            ArrayList<String> resumenes = gestorEntidades.resumirPorTipo(entidades);
+            gestorEntidades.crearEntidadesDePrueba();
+            ArrayList<String> resumenes = gestorEntidades.resumirPorTipo();
 
             System.out.println("\nEntidades de la agencia: ");
 

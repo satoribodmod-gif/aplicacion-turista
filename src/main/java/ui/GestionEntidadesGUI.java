@@ -5,7 +5,6 @@ import data.GestorEntidades;
 import data.GestorServicios;
 import model.Empleado;
 import model.GuiaTuristico;
-import model.Registrable;
 import model.ServicioTuristico;
 import model.Tour;
 import model.Vehiculo;
@@ -18,17 +17,20 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
+import model.ColaboradorExterno;
+
 public class GestionEntidadesGUI {
 
     public static void iniciar() {
         GestorDatos gestorDatos = new GestorDatos();
         GestorEntidades gestorEntidades = new GestorEntidades();
         GestorServicios gestorServicios = new GestorServicios();
-        ArrayList<Registrable> entidades = new ArrayList<>();
+
 
         String[] opciones = {
                 "Ingresar guía",
                 "Ingresar vehículo",
+                "Ingresar colaborador externo",
                 "Mostrar entidades ingresadas",
                 "Mostrar entidades de la agencia",
                 "Ver tours guardados",
@@ -40,86 +42,165 @@ public class GestionEntidadesGUI {
         int opcion;
 
         do {
-            opcion = JOptionPane.showOptionDialog(
-                    null,
-                    "Seleccione qué desea hacer:",
-                    "Llanquihue Tour",
-                    JOptionPane.DEFAULT_OPTION,
-                    JOptionPane.QUESTION_MESSAGE,
-                    null,
-                    opciones,
-                    opciones[0]
+            opcion = JOptionPane.showOptionDialog(null, "Seleccione qué desea hacer:",
+                    "Llanquihue Tour", JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, null,
+                    opciones, opciones[0]
             );
 
             if (opcion == 0) {
-                agregarGuia(entidades);
+                agregarGuia(gestorEntidades);
             } else if (opcion == 1) {
-                agregarVehiculo(entidades);
+                agregarVehiculo(gestorEntidades);
             } else if (opcion == 2) {
-                mostrarEntidades(gestorEntidades, entidades);
+                agregarColaboradorExterno(gestorEntidades);
             } else if (opcion == 3) {
-                mostrarEntidadesAgencia(gestorEntidades);
+                mostrarEntidades(gestorEntidades);
             } else if (opcion == 4) {
-                mostrarTours(gestorDatos);
+                mostrarEntidadesAgencia(gestorEntidades);
             } else if (opcion == 5) {
-                mostrarPersonal(gestorDatos);
+                mostrarTours(gestorDatos);
             } else if (opcion == 6) {
+                mostrarPersonal(gestorDatos);
+            } else if (opcion == 7) {
                 mostrarServicios(gestorServicios);
             }
 
-        } while (opcion != 7 && opcion != -1);
+        } while (opcion != 8 && opcion != -1);
     }
 
-    private static void agregarGuia(ArrayList<Registrable> entidades) {
+    private static void agregarGuia(GestorEntidades gestor) {
         String codigo = JOptionPane.showInputDialog("Código del guía (ejemplo: GUI-001):");
+        if (codigo == null) {
+            return;
+        } if (hayDatoVacio(codigo)) {
+            return;
+        }
+
         String nombre = JOptionPane.showInputDialog("Nombre del guía (ejemplo: Ana Puebla):");
+        if (nombre == null) {
+            return;
+        } if (hayDatoVacio(nombre)) {
+            return;
+        }
         String especialidad = JOptionPane.showInputDialog(
                 "Especialidad (ejemplo: Turismo lacustre):");
-
-        if (hayDatoVacio(codigo, nombre, especialidad)) {
+        if (especialidad == null) {
+            return;
+        } if (hayDatoVacio(especialidad)) {
             return;
         }
 
-        entidades.add(new GuiaTuristico(codigo, nombre, especialidad));
-        JOptionPane.showMessageDialog(null, "Guía ingresado correctamente.");
+
+
+        try {
+            gestor.agregar(new GuiaTuristico(codigo, nombre, especialidad));
+            JOptionPane.showMessageDialog(null, "Guía ingresado correctamente.");
+        } catch (IllegalArgumentException e) {
+            JOptionPane.showMessageDialog(null, e.getMessage(), "Dato inválido",
+                    JOptionPane.ERROR_MESSAGE
+            );
+        }
     }
 
-    private static void agregarVehiculo(ArrayList<Registrable> entidades) {
+    private static void agregarVehiculo(GestorEntidades gestor) {
         String codigo = JOptionPane.showInputDialog("Código del vehículo (ejemplo: VEH-001):");
-        String nombre = JOptionPane.showInputDialog(
-                "Nombre del vehículo (ejemplo: Minibús turístico):");
-        String patente = JOptionPane.showInputDialog("Patente (ejemplo: ABCD-12):");
-        String capacidadTexto = JOptionPane.showInputDialog(
-                "Capacidad de pasajeros (número entero, ejemplo: 12):");
-
-        if (hayDatoVacio(codigo, nombre, patente, capacidadTexto)) {
+        if (codigo == null) {
             return;
         }
+        if (hayDatoVacio(codigo)) {
+            return;
+        }
+        String nombre = JOptionPane.showInputDialog(
+                "Nombre del vehículo (ejemplo: Minibús turístico):");
+        if (nombre == null) {
+            return;
+        }
+        if (hayDatoVacio(nombre)) {
+            return;
+        }
+        String patente = JOptionPane.showInputDialog("Patente (ejemplo: ABCD-12):");
+        if (patente == null) {
+            return;
+        }
+        if (hayDatoVacio(patente)) {
+            return;
+        }
+        String capacidadTexto = JOptionPane.showInputDialog(
+                "Capacidad de pasajeros (número entero, ejemplo: 12):");
+        if (capacidadTexto == null) {
+            return;
+        }
+        if (hayDatoVacio(capacidadTexto)) {
+            return;
+        }
+
+
 
         try {
             int capacidad = Integer.parseInt(capacidadTexto.trim());
 
             if (capacidad <= 0) {
-                JOptionPane.showMessageDialog(
-                        null,
-                        "La capacidad debe ser mayor que cero.",
-                        "Dato inválido",
-                        JOptionPane.ERROR_MESSAGE
+                JOptionPane.showMessageDialog(null, "La capacidad debe ser mayor que cero.",
+                        "Dato inválido", JOptionPane.ERROR_MESSAGE
                 );
                 return;
             }
 
-            entidades.add(new Vehiculo(codigo, nombre, patente, capacidad));
+            gestor.agregar(new Vehiculo(codigo, nombre, patente, capacidad));
             JOptionPane.showMessageDialog(null, "Vehículo ingresado correctamente.");
 
         } catch (NumberFormatException e) {
-            JOptionPane.showMessageDialog(
-                    null,
-                    "La capacidad debe ingresarse como número entero.",
-                    "Dato inválido",
+            JOptionPane.showMessageDialog(null, "La capacidad debe ingresarse como número entero.",
+                    "Dato inválido", JOptionPane.ERROR_MESSAGE
+            );
+        } catch (IllegalArgumentException e) {
+            JOptionPane.showMessageDialog(null, e.getMessage(), "Dato inválido",
                     JOptionPane.ERROR_MESSAGE
             );
         }
+    }
+
+    private static void agregarColaboradorExterno(GestorEntidades gestor) {
+        String codigo = JOptionPane.showInputDialog("Código del colaborador (ejemplo: COL-001):");
+        if (codigo == null) {
+            return;
+        }
+        if (hayDatoVacio(codigo)) {
+            return;
+        }
+        String nombre = JOptionPane.showInputDialog("Nombre del colaborador (ejemplo: María Cardenas):");
+        if (nombre == null) {
+            return;
+        }
+        if (hayDatoVacio(nombre)) {
+            return;
+        }
+        String empresa = JOptionPane.showInputDialog("Empresa (ejemplo: Lago SUR):");
+        if (empresa == null) {
+            return;
+        }
+        if (hayDatoVacio(empresa)) {
+            return;
+        }
+        String servicioPrestado = JOptionPane.showInputDialog("Servicio que presta (ejemplo: Traslados Lacustres)");
+        if (servicioPrestado == null) {
+            return;
+        }
+        if (hayDatoVacio(servicioPrestado)) {
+            return;
+        }
+
+
+        try { gestor.agregar(new ColaboradorExterno(codigo, nombre, empresa, servicioPrestado));
+
+            JOptionPane.showMessageDialog(null, "Colaborador externo ingresado correctamente."
+            );
+        } catch (IllegalArgumentException e) {
+            JOptionPane.showMessageDialog(null, e.getMessage(), "Dato inválido",
+                    JOptionPane.ERROR_MESSAGE
+            );
+        }
+
     }
 
     private static boolean hayDatoVacio(String... datos) {
@@ -139,22 +220,20 @@ public class GestionEntidadesGUI {
         return false;
     }
 
-    private static void mostrarEntidades(
-            GestorEntidades gestor,
-            ArrayList<Registrable> entidades
-    ) {
-        if (entidades.isEmpty()) {
+    private static void mostrarEntidades(GestorEntidades gestor) {
+        if (gestor.obtenerEntidades().isEmpty()) {
             JOptionPane.showMessageDialog(null, "Todavía no se han ingresado entidades.");
             return;
         }
 
-        ArrayList<String> resumenes = gestor.resumirPorTipo(entidades);
+        ArrayList<String> resumenes = gestor.resumirPorTipo();
+
         mostrarTexto("Entidades ingresadas", String.join("\n\n", resumenes));
     }
 
     private static void mostrarEntidadesAgencia(GestorEntidades gestor) {
-        ArrayList<Registrable> entidadesAgencia = gestor.crearEntidadesDePrueba();
-        ArrayList<String> resumenes = gestor.resumirPorTipo(entidadesAgencia);
+        gestor.crearEntidadesDePrueba();
+        ArrayList<String> resumenes = gestor.resumirPorTipo();
 
         mostrarTexto(
                 "Entidades de la agencia",

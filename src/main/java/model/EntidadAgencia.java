@@ -1,13 +1,18 @@
 package model;
 
+/**
+ * Clase base para las entidades que participan en la agencia turística.
+ * Reúne los datos que comparten: código y nombre.
+ */
+
 public abstract class EntidadAgencia {
 
     private String codigo;
     private String nombre;
 
     public EntidadAgencia(String codigo, String nombre) {
-        this.codigo = codigo;
-        this.nombre = nombre;
+        setCodigo(codigo);
+        setNombre(nombre);
     }
 
     public String getCodigo() {
@@ -15,7 +20,10 @@ public abstract class EntidadAgencia {
     }
 
     public void setCodigo(String codigo) {
-        this.codigo = codigo;
+        if (codigo == null || codigo.isBlank()) {
+            throw new IllegalArgumentException("El código no puede estar vacío");
+        }
+        this.codigo = codigo.trim();
     }
 
     public String getNombre() {
@@ -23,7 +31,10 @@ public abstract class EntidadAgencia {
     }
 
     public void setNombre(String nombre) {
-        this.nombre = nombre;
+        if (nombre == null || nombre.isBlank()) {
+            throw new IllegalArgumentException("El nombre no puede estar vacío");
+        }
+        this.nombre = nombre.trim();
     }
 
     protected String mostrarDatosBase() {

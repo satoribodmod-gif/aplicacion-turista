@@ -1,5 +1,11 @@
 package model;
 
+/**
+ * Representa a una persona o empresa externa que presta servicios a la agencia.
+ * Guarda el nombre de la empresa y el servicio que entrega.
+ */
+
+
 public class ColaboradorExterno extends EntidadAgencia implements Registrable{
 
     private String empresa;
@@ -7,24 +13,34 @@ public class ColaboradorExterno extends EntidadAgencia implements Registrable{
 
     public ColaboradorExterno(String codigo, String nombre, String empresa, String servicioPrestado) {
         super(codigo, nombre);
-        this.empresa = empresa;
-        this.servicioPrestado = servicioPrestado;
+        setEmpresa(empresa);
+        setServicioPrestado(servicioPrestado);
     }
 
     public String getEmpresa() {
+
         return empresa;
     }
 
     public void setEmpresa(String empresa) {
-        this.empresa = empresa;
+
+        if (empresa == null || empresa.isBlank()) {
+            throw new IllegalArgumentException("La empresa no puede estar vacía.");
+        }
+        this.empresa = empresa.trim();
     }
 
     public String getServicioPrestado() {
+
         return servicioPrestado;
     }
 
     public void setServicioPrestado(String servicioPrestado) {
-        this.servicioPrestado = servicioPrestado;
+
+        if (servicioPrestado == null || servicioPrestado.isBlank()) {
+            throw new IllegalArgumentException("El servicio prestado no puede estar vacío.");
+        }
+        this.servicioPrestado = servicioPrestado.trim();
     }
 
     @Override
