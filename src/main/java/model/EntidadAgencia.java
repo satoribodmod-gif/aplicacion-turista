@@ -41,4 +41,9 @@ public abstract class EntidadAgencia {
         return "Código: " + codigo + " | nombre: " + nombre;
     }
 
+    @Override
+    public String toString() {
+        return mostrarDatosBase();
+    }
+
 }
