@@ -102,6 +102,13 @@ El archivo `personal.txt` no debe incluir una línea de encabezado.
 - IntelliJ IDEA
 - Maven
 
+### Clonar el repositorio
+
+```bash
+git clone https://github.com/satoribodmod-gif/aplicacion-turista.git
+cd aplicacion-turista
+```
+
 ## Cómo compilar y ejecutar
 
 1. Abre en IntelliJ IDEA la carpeta raíz `LlanquihueTourApp`.
